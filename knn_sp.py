@@ -21,16 +21,7 @@ def load_similar_data(path="final_perfume_data.csv"):
         .str.strip()
     )
 
-    if "Description" in df.columns:
-        df["combined_text"] = (
-            df["Description"].fillna("").astype(str)
-            + " "
-            + df["Notes"]
-        )
-    else:
-        df["combined_text"] = df["Notes"]
-
-    df = df[df["combined_text"].str.strip() != ""]
+    df = df[df["Notes"].str.strip() != ""]
     df = df.reset_index(drop=True)
 
     return df
@@ -42,7 +33,7 @@ def build_similar_model(df):
     )
 
     tfidf_matrix = vectorizer.fit_transform(
-        df["combined_text"]
+        df["Notes"]
     )
 
     knn = NearestNeighbors(

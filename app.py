@@ -21,6 +21,47 @@ st.set_page_config(
 
 st.markdown("""
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+
+/* Main background */
+.stApp {
+    background-color: #fff0f6;
+}
+
+/* Sidebar background */
+[data-testid="stSidebar"] {
+    background-color: #f8d7e5;
+}
+
+/* Top header background */
+[data-testid="stHeader"] {
+    background-color: #fff0f6;
+}
+
+/* Fancy title font */
+h1.perfume-title {
+    font-family: 'Great Vibes', cursive !important;
+    font-size: 4rem !important;
+    font-weight: normal !important;
+    color: #b04a78 !important;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap');
+
+/* Page section titles created with st.header() */
+h2 {
+    font-family: 'DM Serif Display', serif !important;
+    color: #b04a78 !important;
+    font-size: 2.2rem !important;
+}
+
+/* Smaller subtitles created with st.subheader() */
+h3 {
+    font-family: 'DM Serif Display', serif !important;
+    color: #c05a8a !important;
+}
+
+/* Hide Streamlit's default page navigation */
 [data-testid="stSidebarNav"] {
     display: none !important;
 }
@@ -53,7 +94,10 @@ except FileNotFoundError:
     st.stop()
 
 
-st.title("Perfume Finder")
+st.markdown(
+    '<h1 class="perfume-title">Perfume Finder</h1>',
+    unsafe_allow_html=True
+)
 
 st.write(
     "Find perfumes based on scent notes, descriptions, "
@@ -64,7 +108,7 @@ st.write(
 st.sidebar.header("Navigation")
 
 page = st.sidebar.radio(
-    "Choose an option:",
+    "What would you like to explore?",
     [
         "Find Similar Perfumes",
         "Search by Scent Preferences",
