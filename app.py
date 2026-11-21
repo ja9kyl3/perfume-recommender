@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import streamlit as st
 from knn import load_data, build_model, recommend_from_text
 # importing the separate KNN model for Find Similar Perfumes
@@ -26,6 +28,21 @@ st.markdown("""
 /* Main background */
 .stApp {
     background-color: #fff0f6;
+    font-family: 'Times New Roman', Times, serif !important;
+}
+
+.stApp p,
+.stApp label,
+.stApp input,
+.stApp textarea,
+.stApp button,
+.stApp [data-testid="stMarkdownContainer"],
+[data-testid="stSidebar"],
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] button,
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] {
+    font-family: 'Times New Roman', Times, serif !important;
 }
 
 /* Sidebar background */
@@ -41,9 +58,44 @@ st.markdown("""
 /* Fancy title font */
 h1.perfume-title {
     font-family: 'Great Vibes', cursive !important;
-    font-size: 4rem !important;
+    font-size: 6rem !important;
     font-weight: normal !important;
     color: #b04a78 !important;
+    text-align: center !important;
+    width: 100% !important;
+    margin-top: -1rem !important;
+    margin-bottom: 0.5rem !important;
+}
+
+.title-decoration {
+    font-family: 'Great Vibes', cursive !important;
+    font-size: 1.5rem;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.perfume-tagline {
+    text-align: center;
+    margin-top: 0;
+}
+
+.navigation-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+    margin-bottom: 0.75rem;
+}
+
+.navigation-heading h2 {
+    font-size: 1.9rem !important;
+    margin: 0 !important;
+}
+
+.navigation-decoration {
+    color: #b04a78;
+    font-size: 1.05rem;
+    white-space: nowrap;
 }
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap');
@@ -52,13 +104,70 @@ h1.perfume-title {
 h2 {
     font-family: 'DM Serif Display', serif !important;
     color: #b04a78 !important;
-    font-size: 2.2rem !important;
+    font-size: 2.5rem !important;
 }
 
 /* Smaller subtitles created with st.subheader() */
 h3 {
     font-family: 'DM Serif Display', serif !important;
     color: #c05a8a !important;
+    font-size: 1.6rem !important;
+}
+
+/* Fragrance family group headings */
+h2.fragrance-group-title {
+    font-size: 2rem !important;
+    color: #b04a78 !important;
+    text-align: center !important;
+}
+
+.fragrance-group-decoration {
+    font-size: 1.1rem;
+    margin: 0 0.6rem;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.fragrance-group-divider {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: #b04a78;
+    font-size: 1.4rem;
+    margin: 1.25rem 0;
+}
+
+.fragrance-group-divider::before,
+.fragrance-group-divider::after {
+    content: "";
+    flex: 1;
+    border-top: 2px solid #e6b8cc;
+}
+
+/* Individual perfume cards on the fragrance family pages */
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background-color: #fffafc !important;
+    border: 1px solid #e6b8cc !important;
+    border-radius: 14px !important;
+    padding: 0.65rem 1rem 0.25rem 1rem !important;
+    margin-bottom: 0.25rem !important;
+    box-shadow: 0 3px 10px rgba(176, 74, 120, 0.08) !important;
+}
+
+div[data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-perfume-card-pink-"]) {
+    background-color: #fde7f0 !important;
+}
+
+div[data-testid="stVerticalBlockBorderWrapper"]:has([class*="st-key-perfume-card-white-"]) {
+    background-color: #ffffff !important;
+}
+
+.perfume-card-label {
+    color: #b04a78 !important;
+    font-size: 0.82rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.04rem;
 }
 
 /* Hide Streamlit's default page navigation */
@@ -94,18 +203,37 @@ except FileNotFoundError:
     st.stop()
 
 
+_, logo_area, _ = st.columns([1, 2, 1])
+with logo_area:
+    _, logo_column, _ = st.columns(3)
+    logo_column.image(
+        str(Path(__file__).parent / "assets" / "aiml-logo.png"),
+        width=230
+    )
+
 st.markdown(
-    '<h1 class="perfume-title">Perfume Finder</h1>',
+    '<h1 class="perfume-title">'
+    '<span class="title-decoration">. ݁₊ ⊹ . ݁˖ . ݁༉‧₊˚.</span> '
+    'Perfume Finder '
+    '<span class="title-decoration">. ݁₊ ⊹ . ݁˖ . ݁༉‧₊˚.</span>'
+    '</h1>',
     unsafe_allow_html=True
 )
 
-st.write(
-    "Find perfumes based on scent notes, descriptions, "
-    "and fragrance families."
+st.markdown(
+    '<p class="perfume-tagline">Find perfumes based on scent notes, '
+    'descriptions, and fragrance families.</p>',
+    unsafe_allow_html=True
 )
 
 
-st.sidebar.header("Navigation")
+st.sidebar.markdown(
+    '<div class="navigation-heading">'
+    '<h2>Navigation</h2>'
+    '<span class="navigation-decoration">｡⋆ৎ୭⋆｡</span>'
+    '</div>',
+    unsafe_allow_html=True
+)
 
 page = st.sidebar.radio(
     "What would you like to explore?",
@@ -326,8 +454,15 @@ elif page == "Explore Fragrance Families":
             width="stretch"
         )
         
-        for family in fragrance_families:
-            st.write(f"### {family}")
+        for family_number, family in enumerate(fragrance_families):
+            st.markdown(
+                '<h2 class="fragrance-group-title">'
+                '<span class="fragrance-group-decoration">｡⋆ৎ୭⋆｡</span>'
+                f'{family}'
+                '<span class="fragrance-group-decoration">｡⋆ৎ୭⋆｡</span>'
+                '</h2>',
+                unsafe_allow_html=True
+            )
             
             family_perfumes = df[
                 df["fragrance_family"] == family
@@ -345,26 +480,46 @@ elif page == "Explore Fragrance Families":
             h2.write("**Brand**")
             h3.write("**Notes**")
 
-            for index, perfume in family_table.iterrows():
+            for card_number, (index, perfume) in enumerate(family_table.iterrows()):
+                card_color = "pink" if card_number % 2 == 0 else "white"
+                with st.container(
+                    key=f"perfume-card-{card_color}-{family}-{index}",
+                    border=True
+                ):
+                    col1, col2, col3 = st.columns([3, 2, 5])
 
-                col1, col2, col3 = st.columns([3, 2, 5])
+                    with col1:
+                        st.markdown(
+                            '<div class="perfume-card-label">Name</div>',
+                            unsafe_allow_html=True
+                        )
+                        if st.button(
+                            str(perfume["Name"]),
+                            key=f"family_link_{family}_{index}",
+                            type="tertiary"
+                        ):
+                            st.session_state["selected_family_perfume"] = perfume["Name"]
+                            st.switch_page("pages/perfume_details.py")
 
-                with col1:
-                    if st.button(
-                        str(perfume["Name"]),
-                        key=f"family_link_{family}_{index}",
-                        type="tertiary"
-                    ):
-                        st.session_state["selected_family_perfume"] = perfume["Name"]
-                        st.switch_page("pages/perfume_details.py")
+                    with col2:
+                        st.markdown(
+                            '<div class="perfume-card-label">Brand</div>',
+                            unsafe_allow_html=True
+                        )
+                        st.write(perfume["Brand"])
 
-                with col2:
-                    st.write(perfume["Brand"])
+                    with col3:
+                        st.markdown(
+                            '<div class="perfume-card-label">Notes</div>',
+                            unsafe_allow_html=True
+                        )
+                        st.write(perfume["Notes"])
 
-                with col3:
-                    st.write(perfume["Notes"])
-
-                st.divider()
+            if family_number < len(fragrance_families) - 1:
+                st.markdown(
+                    '<p class="fragrance-group-divider">⊱♡⊰</p>',
+                    unsafe_allow_html=True
+                )
 
             
     else:
@@ -382,40 +537,39 @@ elif page == "Explore Fragrance Families":
         )
         
         
-        
-
-        for family in fragrance_families:
-            st.write(f"### {family}")
-
-            family_perfumes = df[
-                df["fragrance_family"] == family
-            ][["Name", "Brand", "Notes"]]
-
-            family_table = family_perfumes.head(10)
-
-            
-            # Show perfume names as clickable links
-            for index, perfume in family_table.iterrows():
-
-                name = perfume["Name"]
-                brand = perfume["Brand"]
-                notes = perfume["Notes"]
-
+        for card_number, (index, perfume) in enumerate(
+            selected_perfumes.head(10).iterrows()
+        ):
+            card_color = "pink" if card_number % 2 == 0 else "white"
+            with st.container(
+                key=f"perfume-card-{card_color}-selected-{index}",
+                border=True
+            ):
                 col1, col2, col3 = st.columns([3, 2, 5])
 
                 with col1:
+                    st.markdown(
+                        '<div class="perfume-card-label">Name</div>',
+                        unsafe_allow_html=True
+                    )
                     if st.button(
-                        name,
-                        key=f"family_link_{family}_{index}",
+                        str(perfume["Name"]),
+                        key=f"selected_family_link_{index}",
                         type="tertiary"
                     ):
-                        st.session_state["selected_family_perfume"] = name
+                        st.session_state["selected_family_perfume"] = perfume["Name"]
                         st.switch_page("pages/perfume_details.py")
 
                 with col2:
-                    st.write(brand)
+                    st.markdown(
+                        '<div class="perfume-card-label">Brand</div>',
+                        unsafe_allow_html=True
+                    )
+                    st.write(perfume["Brand"])
 
                 with col3:
-                    st.write(notes)
-
-                st.divider()
+                    st.markdown(
+                        '<div class="perfume-card-label">Notes</div>',
+                        unsafe_allow_html=True
+                    )
+                    st.write(perfume["Notes"])
