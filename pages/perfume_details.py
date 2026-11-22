@@ -21,6 +21,33 @@ h1 {
 div[data-testid="stImage"] img {
     border-radius: 16px;
 }
+
+/* Match the main page background */
+.stApp {
+    background-color: #fff0f6;
+}
+
+/* Match the sidebar */
+[data-testid="stSidebar"] {
+    background-color: #f8d7e5;
+}
+
+/* Match the top header */
+[data-testid="stHeader"] {
+    background-color: #fff0f6;
+}
+
+/* Match the perfume detail cards */
+.block-container {
+    max-width: 1100px;
+    padding-top: 2rem;
+}
+
+div[data-testid="stImage"] img {
+    border-radius: 16px;
+}
+
+
 </style>
 """, unsafe_allow_html=True)
 
