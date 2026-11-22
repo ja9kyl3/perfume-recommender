@@ -1,6 +1,6 @@
 # ⋆⭒˚.⋆ Perfume Recommender ⋆⭒˚.⋆
 
-## 
+## Description
 Perfume Finder is an interactive Streamlit web application that helps users discover perfumes based on their scent preferences. The application uses TF-IDF text vectorization and K-Nearest Neighbors to recommend similar perfumes from their fragrance notes. It also uses K-Means clustering to organize perfumes into fragrance families, such as floral, woody, spicy, and citrus scents. Users can search for perfumes by scent notes, explore fragrance groups, view perfume images, and open individual perfume detail pages containing the brand, fragrance notes, and description. 
 ## How to Run
 
